@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portofolio-weld-eta.vercel.app/sitemap.xml

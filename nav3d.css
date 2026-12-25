@@ -1,0 +1,40 @@
+/* Menu donat berputar. Dimuat setelah app.css. */
+nav { position: relative; }
+.navbar { flex-direction: column; justify-content: center; padding-top: 14px; padding-bottom: 14px; }
+.hamburger { display: none; }
+.nav-links.spin-nav { display: block; position: static; width: auto; padding: 8px 0 0; background: none; }
+.nav-ring { --d: 320px; --base: 0deg; position: relative; width: var(--d); height: var(--d); margin: 12px auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+
+/* Tiap link satu irisan */
+.spin-nav .nav-ring a { position: absolute; inset: 0; padding: 0; border-radius: 0; background: #fff; color: #174a70; font-size: 0.8rem; font-weight: 700; clip-path: polygon(50% 50%, 26.5% 0, 73.5% 0); -webkit-mask: radial-gradient(closest-side, transparent 45%, #000 46%, #000 99%, transparent 100%); mask: radial-gradient(closest-side, transparent 45%, #000 46%, #000 99%, transparent 100%); transform: rotate(calc(var(--a) + var(--turn, 0deg) + var(--base))); }
+.nav-ring a span { position: absolute; left: 50%; top: 13.5%; translate: -50% -50%; padding: 2px 4px; transform: rotate(calc(-1 * (var(--a) + var(--turn, 0deg) + var(--base)))); }
+.spin-nav .nav-ring a:hover { background: #d8efff; }
+.spin-nav .nav-ring a:active { translate: none; background: #b9e2ff; }
+.spin-nav .nav-ring a[aria-current] { background: linear-gradient(160deg, #1668e3, #0a86c9); color: #fff; scale: 1.09; z-index: 1; }
+.spin-nav .nav-ring a:focus-visible { outline: none; }
+.nav-ring a:focus-visible span { outline: 3px solid var(--gold); background: var(--navy); color: #fff; }
+.motion .spin-nav .nav-ring a { transition: transform 0.9s ease-in-out, scale 0.35s cubic-bezier(0.34, 1.6, 0.5, 1); }
+.motion .nav-ring a span { transition: transform 0.9s ease-in-out; }
+/* Pinggiran gelap di irisan aktif, seperti referensi */
+.spin-nav .nav-ring a[aria-current] { background: radial-gradient(closest-side, transparent 90%, #174a70 91%), linear-gradient(160deg, #1668e3, #0a86c9); }
+
+/* Kartu foto di atas donat */
+.nav-photo { width: 240px; max-width: 100%; height: auto; aspect-ratio: 4 / 5; flex: none; object-fit: cover; padding: 8px 8px 24px; background: #fff; border-radius: 12px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
+.hero .profile-img { display: none; }
+
+@media (max-width: 400px) {
+    .navbar { padding-left: 8px; padding-right: 8px; }
+    .nav-ring { --d: 288px; }
+}
+
+/* Layar lebar: sidebar kiri, irisan aktif menghadap isi */
+@media (min-width: 1000px) {
+    body { padding-left: 360px; }
+    nav { position: fixed; top: 0; bottom: 0; left: 0; width: 360px; overflow-y: auto; overflow-x: hidden; border-bottom: 0; border-right: 3px solid var(--gold); }
+    .navbar { min-height: 100%; padding: 16px 8px; gap: 16px; }
+    .nav-ring { --base: 90deg; --d: 310px; }
+    .hero, section:not(.hero) { min-height: 100vh; }
+}
+@media (min-width: 1000px) and (max-width: 1299px) {
+    .hero .container { grid-template-columns: minmax(0, 1fr); }
+}

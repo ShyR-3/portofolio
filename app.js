@@ -1,0 +1,169 @@
+(() => {
+    const hero = document.querySelector('.hero');
+    hero.id = 'home';
+
+    // Menu Home
+    const nav = document.getElementById('navLinks');
+    const home = document.createElement('a');
+    home.href = '#home';
+    home.textContent = 'Home';
+    home.addEventListener('click', () => {
+        nav.classList.remove('active');
+        document.getElementById('hamburger').classList.remove('active');
+        document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+    });
+    nav.prepend(home);
+
+    // Toolbar 3D pindah ke Home
+    const tools = document.querySelector('.tools-grid');
+    const oldBox = tools.closest('.skill-category');
+    const bar = document.createElement('div');
+    bar.className = 'container toolbar3d';
+    bar.innerHTML = '<h3>Tools yang saya pakai</h3><div class="ring-stage"></div>';
+    bar.querySelector('.ring-stage').append(tools);
+    hero.append(bar);
+    oldBox.remove();
+
+    // Link proyek belum ada
+    document.querySelectorAll('.project-link[href="#"]').forEach(link => {
+        const note = document.createElement('span');
+        note.textContent = 'Link segera hadir';
+        link.replaceWith(note);
+    });
+
+    // Satu section = satu halaman
+    const pages = [...document.querySelectorAll('body > section')];
+    // Tanpa id, browser tidak lompat sendiri ke section saat hash berubah atau halaman dimuat ulang
+    pages.forEach(page => {
+        page.dataset.page = page.id;
+        page.removeAttribute('id');
+    });
+    history.scrollRestoration = 'manual';
+    const show = () => {
+        const id = location.hash.slice(1);
+        const current = pages.find(page => page.dataset.page === id) || hero;
+        pages.forEach(page => { page.hidden = page !== current; });
+        nav.querySelectorAll('a').forEach(link => {
+            if (link.hash === `#${current.dataset.page}`) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+        requestAnimationFrame(() => scrollTo(0, 0));
+    };
+    addEventListener('hashchange', show);
+    show();
+
+    // Animasi: mengikuti pengaturan perangkat, bisa diubah lewat tombol
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'motion-toggle';
+    const setMotion = on => {
+        document.body.classList.toggle('motion', on);
+        toggle.textContent = on ? 'Matikan animasi' : 'Nyalakan animasi';
+    };
+    toggle.addEventListener('click', () => setMotion(!document.body.classList.contains('motion')));
+    setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    document.body.append(toggle);
+
+    // Menu atas jadi toolbar 3D yang berputar
+    const links = [...nav.querySelectorAll('a')];
+    const step = 360 / links.length;
+    let turn = 0;
+    let timer;
+    const ring = document.createElement('div');
+    ring.className = 'nav-ring';
+    links.forEach((link, i) => {
+        link.style.setProperty('--a', `${i * step}deg`);
+        const label = document.createElement('span');
+        label.textContent = link.textContent;
+        link.replaceChildren(label);
+        ring.append(link);
+    });
+    nav.append(ring);
+    nav.classList.add('spin-nav');
+
+    const rotateTo = (i, extra) => {
+        const offset = (((turn + i * step) % 360) + 360) % 360;
+        // Tanpa putaran tambahan, ambil arah terdekat
+        turn -= extra ? offset + extra : (offset > 180 ? offset - 360 : offset);
+        ring.style.setProperty('--turn', `${turn}deg`);
+    };
+    const currentIndex = () => Math.max(0, links.findIndex(link => link.hash === location.hash));
+
+    links.forEach((link, i) => {
+        link.addEventListener('focus', () => { if (link.matches(':focus-visible')) rotateTo(i, 0); });
+        link.addEventListener('click', event => {
+            event.preventDefault();
+            clearTimeout(timer);
+            const moving = document.body.classList.contains('motion');
+            rotateTo(i, 0);
+            showPhoto(link.hash);
+            timer = setTimeout(() => { location.hash = link.hash; }, moving ? 900 : 0);
+        });
+    });
+    addEventListener('hashchange', () => rotateTo(currentIndex(), 0));
+
+    // Foto di atas roda, berganti sesuai halaman
+    const photos = { home: 'photo8', about: 'photo8', education: 'photo7', experience: 'photo2', skills: 'photo4', projects: 'photo9', gallery: 'photo1' };
+    const photo = document.createElement('img');
+    photo.className = 'nav-photo';
+    photo.width = 150;
+    photo.height = 150;
+    nav.before(photo);
+    let shown;
+    let swapTimer;
+    const showPhoto = (hash = location.hash) => {
+        const id = photos[hash.slice(1)] ? hash.slice(1) : 'home';
+        if (id === shown) return;
+        shown = id;
+        clearTimeout(swapTimer);
+        const name = id[0].toUpperCase() + id.slice(1);
+        const swap = () => {
+            photo.src = `images/${photos[id]}.jpg`;
+            photo.alt = id === 'home' || id === 'about' ? 'Foto M. Irfan Permadi' : `Foto halaman ${name}`;
+        };
+        photo.getAnimations().forEach(animation => animation.cancel());
+        if (!photo.hasAttribute('src') || !document.body.classList.contains('motion')) return swap();
+        const turned = deg => `perspective(800px) rotateY(${deg}deg)`;
+        photo.animate(
+            [{ transform: turned(0) }, { transform: turned(90), offset: 0.5 }, { transform: turned(-90), offset: 0.5 }, { transform: turned(0) }],
+            { duration: 900, easing: 'ease-in-out' }
+        );
+        // Foto diganti saat kartu tegak lurus, di tengah putaran
+        swapTimer = setTimeout(swap, 450);
+    };
+    addEventListener('hashchange', () => showPhoto());
+    showPhoto();
+    rotateTo(currentIndex(), 0);
+
+    // "Lihat selengkapnya" dibuka sebagai popup
+    document.querySelectorAll('.project-more').forEach(details => {
+        const title = details.closest('.project-card').querySelector('.project-title').textContent;
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'more-link';
+        open.textContent = 'Lihat selengkapnya';
+
+        const dialog = document.createElement('dialog');
+        dialog.className = 'popup';
+        dialog.setAttribute('aria-label', title);
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'more-button';
+        close.textContent = 'Tutup';
+        dialog.append(heading, ...details.querySelectorAll('p'), close);
+
+        open.addEventListener('click', () => dialog.showModal());
+        close.addEventListener('click', () => dialog.close());
+        // Klik area gelap di luar kotak juga menutup
+        dialog.addEventListener('click', event => {
+            const box = dialog.getBoundingClientRect();
+            const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+            if (event.target === dialog && outside) dialog.close();
+        });
+        addEventListener('hashchange', () => dialog.close());
+        details.replaceWith(open);
+        document.body.append(dialog);
+    });
+})();
