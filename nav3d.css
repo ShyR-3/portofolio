@@ -47,6 +47,37 @@ nav { position: relative; }
     footer { padding: 16px; }
 }
 
+/* HP, menu terbuka: donat kecil, kartu foto di sampingnya */
+@media (max-width: 999px) {
+    .navbar:has(.nav-links.active, .nav-links.leaving) { justify-content: center; column-gap: 6px; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .logo { margin-right: auto; order: -2; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .hamburger { order: -1; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .nav-links.spin-nav { order: 1; width: auto; flex: none; padding: 0; overflow: visible; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .nav-ring { --d: 210px; margin: 16px 10px; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .nav-ring a { font-size: 0.66rem; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .nav-photo { order: 2; flex: 1 1 0; min-width: 0; max-width: 170px; height: auto; aspect-ratio: 3 / 4; padding: 4px 4px 14px; border-radius: 10px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4); }
+}
+@media (max-width: 359px) {
+    .navbar:has(.nav-links.active, .nav-links.leaving) .nav-ring { --d: 188px; margin: 14px 8px; }
+    .navbar:has(.nav-links.active, .nav-links.leaving) .nav-ring a { font-size: 0.58rem; }
+}
+
+/* Uji coba: tanpa hamburger, donat dan foto selalu tampil di HP. Hapus blok ini untuk mengembalikan */
+@media (max-width: 999px) {
+    nav { position: static; }
+    .navbar { justify-content: center; column-gap: 6px; }
+    .navbar .logo { order: -2; flex: 0 0 100%; text-align: center; }
+    .navbar .hamburger { display: none; }
+    .navbar .nav-links.spin-nav { display: block; order: 1; width: auto; flex: none; padding: 0; overflow: visible; }
+    .navbar .nav-ring { --d: 210px; margin: 16px 10px; }
+    .navbar .nav-ring a { font-size: 0.66rem; }
+    .navbar .nav-photo { order: 2; flex: 1 1 0; min-width: 0; width: 240px; max-width: 170px; height: auto; aspect-ratio: 3 / 4; padding: 4px 4px 14px; border-radius: 10px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4); }
+}
+@media (max-width: 359px) {
+    .navbar .nav-ring { --d: 188px; margin: 14px 8px; }
+    .navbar .nav-ring a { font-size: 0.58rem; }
+}
+
 /* Layar lebar: sidebar kiri, irisan aktif menghadap isi */
 @media (min-width: 1000px) {
     body { padding-left: 360px; }
