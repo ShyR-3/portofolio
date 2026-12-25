@@ -52,17 +52,9 @@
     addEventListener('hashchange', show);
     show();
 
-    // Animasi: mengikuti pengaturan perangkat, bisa diubah lewat tombol
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'motion-toggle';
-    const setMotion = on => {
-        document.body.classList.toggle('motion', on);
-        toggle.textContent = on ? 'Matikan animasi' : 'Nyalakan animasi';
-    };
-    toggle.addEventListener('click', () => setMotion(!document.body.classList.contains('motion')));
-    setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-    document.body.append(toggle);
+    // Animasi mengikuti pengaturan perangkat
+    document.body.classList.toggle('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches);
+    document.getElementById('hamburger').addEventListener('click', () => nav.classList.remove('leaving'));
 
     // Menu atas jadi toolbar 3D yang berputar
     const links = [...nav.querySelectorAll('a')];
@@ -94,10 +86,15 @@
         link.addEventListener('click', event => {
             event.preventDefault();
             clearTimeout(timer);
+            // Di HP, menu ditutup setelah putarannya sempat terlihat
+            nav.classList.add('leaving');
             const moving = document.body.classList.contains('motion');
             rotateTo(i, 0);
             showPhoto(link.hash);
-            timer = setTimeout(() => { location.hash = link.hash; }, moving ? 900 : 0);
+            timer = setTimeout(() => {
+                location.hash = link.hash;
+                nav.classList.remove('leaving');
+            }, moving ? 900 : 0);
         });
     });
     addEventListener('hashchange', () => rotateTo(currentIndex(), 0));

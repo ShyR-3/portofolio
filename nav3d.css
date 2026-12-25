@@ -27,6 +27,26 @@ nav { position: relative; }
     .nav-ring { --d: 288px; }
 }
 
+/* HP dan tablet: bar atas ringkas, donat muncul lewat tombol menu */
+@media (max-width: 999px) {
+    .navbar { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0 12px; min-height: 64px; padding: 8px 16px; }
+    .nav-photo { order: -1; width: 44px; height: 44px; padding: 2px; border-radius: 50%; box-shadow: none; }
+    .logo { font-size: 1rem; }
+    .hamburger { display: flex; margin-left: auto; }
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .nav-links.spin-nav { display: none; position: static; width: 100%; max-height: calc(100vh - 72px); overflow-y: auto; }
+    .nav-links.spin-nav.active, .nav-links.spin-nav.leaving { display: block; }
+    .nav-ring { --d: 280px; margin: 18px auto; }
+    .hero, section:not(.hero) { min-height: 0; padding: 32px 0; }
+    .container { padding-left: 16px; padding-right: 16px; }
+    .contact-info { flex-direction: column; }
+    .cube-stage { height: 220px; }
+    .cube { scale: 0.75; }
+    footer { padding: 16px; }
+}
+
 /* Layar lebar: sidebar kiri, irisan aktif menghadap isi */
 @media (min-width: 1000px) {
     body { padding-left: 360px; }
