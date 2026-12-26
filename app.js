@@ -114,7 +114,7 @@
     addEventListener('hashchange', () => rotateTo(currentIndex(), 0));
 
     // Foto di atas roda, berganti sesuai halaman
-    const photos = { home: 'photo8', about: 'photo8', education: 'photo7', experience: 'photo2', skills: 'photo4', projects: 'photo9', gallery: 'photo1' };
+    const photos = { home: '1785586675508', about: 'photo8', education: 'photo7', experience: 'photo2', skills: 'photo4', projects: 'photo9', gallery: 'photo1' };
     const photo = document.createElement('img');
     photo.className = 'nav-photo';
     photo.width = 150;
