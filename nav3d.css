@@ -89,3 +89,22 @@ nav { position: relative; }
 @media (min-width: 1000px) and (max-width: 1299px) {
     .hero .container { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Ukuran laptop: sidebar dan isi diperkecil */
+@media (min-width: 1000px) and (max-width: 2000px) {
+    body { padding-left: 280px; }
+    nav { width: 280px; }
+    .navbar { padding: 10px 6px; gap: 8px; }
+    .logo { font-size: 0.95rem; }
+    .nav-photo { width: 160px; padding: 5px 5px 14px; }
+    .nav-ring { --d: 244px; margin: 10px auto; }
+    .nav-ring a { font-size: 0.7rem; }
+    .spin-nav .nav-ring a { font-size: 0.7rem; }
+    body > section, body > footer { zoom: 0.85; }
+}
+/* Layar laptop yang pendek */
+@media (min-width: 1000px) and (max-height: 650px) {
+    .navbar { gap: 4px; }
+    .nav-photo { width: 120px; }
+    .nav-ring { --d: 220px; margin: 6px auto; }
+}
