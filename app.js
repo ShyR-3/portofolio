@@ -73,6 +73,20 @@
     nav.append(ring);
     nav.classList.add('spin-nav');
 
+    // Irisan biru diam; salinan label di dalamnya ikut berputar bersama roda
+    const view = document.createElement('div');
+    view.className = 'nav-window';
+    view.setAttribute('aria-hidden', 'true');
+    links.forEach((link, i) => {
+        const slot = document.createElement('i');
+        slot.style.setProperty('--a', `${i * step}deg`);
+        const label = document.createElement('span');
+        label.textContent = link.textContent;
+        slot.append(label);
+        view.append(slot);
+    });
+    ring.append(view);
+
     const rotateTo = (i, extra) => {
         const offset = (((turn + i * step) % 360) + 360) % 360;
         // Tanpa putaran tambahan, ambil arah terdekat

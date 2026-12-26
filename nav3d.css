@@ -18,6 +18,16 @@ nav { position: relative; }
 /* Pinggiran gelap di irisan aktif, seperti referensi */
 .spin-nav .nav-ring a[aria-current] { background: radial-gradient(closest-side, transparent 90%, #174a70 91%), linear-gradient(160deg, #1668e3, #0a86c9); }
 
+/* Irisan biru diam di posisi aktif, roda putih yang jalan */
+.spin-nav .nav-ring a[aria-current] { background: #fff; color: #174a70; scale: none; z-index: auto; }
+.nav-window { position: absolute; inset: 0; z-index: 2; pointer-events: none; scale: 1.09; transform: rotate(var(--base)); clip-path: polygon(50% 50%, 26.5% 0, 73.5% 0); -webkit-mask: radial-gradient(closest-side, transparent 45%, #000 46%, #000 99%, transparent 100%); mask: radial-gradient(closest-side, transparent 45%, #000 46%, #000 99%, transparent 100%); background: radial-gradient(closest-side, transparent 90%, #174a70 91%), linear-gradient(160deg, #1668e3, #0a86c9); }
+.nav-window i { position: absolute; inset: 0; font-style: normal; transform: rotate(calc(var(--a) + var(--turn, 0deg))); }
+.nav-window span { position: absolute; left: 50%; top: 13.5%; translate: -50% -50%; color: #fff; font-size: calc(var(--d) * 0.042); font-weight: 700; transform: rotate(calc(-1 * (var(--a) + var(--turn, 0deg) + var(--base)))); }
+.motion .nav-window i, .motion .nav-window span { transition: transform 0.9s ease-in-out; }
+
+@media (max-width: 999px) { .nav-window span { font-size: 0.66rem; } }
+.nav-ring:has(a[aria-current]:focus-visible) .nav-window span { text-decoration: underline; }
+
 /* Kartu foto di atas donat */
 .nav-photo { width: 240px; max-width: 100%; height: auto; aspect-ratio: 4 / 5; flex: none; object-fit: cover; padding: 8px 8px 24px; background: #fff; border-radius: 12px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
 .hero .profile-img { display: none; }
