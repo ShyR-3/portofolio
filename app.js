@@ -114,7 +114,7 @@
     addEventListener('hashchange', () => rotateTo(currentIndex(), 0));
 
     // Foto di atas roda, berganti sesuai halaman
-    const photos = { home: '1785586675508', about: 'photo8', education: 'photo7', experience: 'photo2', skills: 'photo4', projects: 'photo9', gallery: 'photo1' };
+    const photos = { home: '1785586675508.jpg', about: 'photo8.jpg', education: 'Education.jpg', experience: 'Experience.webp', skills: 'photo4.jpg', projects: 'Projects.jpg', gallery: 'galery.jpg' };
     const photo = document.createElement('img');
     photo.className = 'nav-photo';
     photo.width = 150;
@@ -129,7 +129,7 @@
         clearTimeout(swapTimer);
         const name = id[0].toUpperCase() + id.slice(1);
         const swap = () => {
-            photo.src = `images/${photos[id]}.jpg`;
+            photo.src = `images/${photos[id]}`;
             photo.alt = id === 'home' || id === 'about' ? 'Foto M. Irfan Permadi' : `Foto halaman ${name}`;
         };
         photo.getAnimations().forEach(animation => animation.cancel());
